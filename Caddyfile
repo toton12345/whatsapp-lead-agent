@@ -1,0 +1,10 @@
+# Caddy gets a free Let's Encrypt HTTPS certificate for $DOMAIN automatically.
+{$DOMAIN} {
+	@public path /webhook /health /admin/*
+	handle @public {
+		reverse_proxy app:8000
+	}
+	handle {
+		respond 404
+	}
+}
